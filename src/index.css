@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Cinzel', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #0b0a10;
+    color: #f3ede2;
+    user-select: none;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes card-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes portal-spin {
+  0% { transform: rotate(0deg) scale(0.96); }
+  50% { transform: rotate(180deg) scale(1.04); }
+  100% { transform: rotate(360deg) scale(0.96); }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px) rotateY(-4deg); }
+  50% { transform: translateY(-6px) rotateY(4deg); }
+}
+
+@keyframes float-combat {
+  0% { opacity: 0; transform: translate(-50%, 6px) scale(0.7); }
+  20% { opacity: 1; transform: translate(-50%, -8px) scale(1.15); }
+  80% { opacity: 1; transform: translate(-50%, -26px) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -38px) scale(0.92); }
+}
+
+@keyframes turn-banner {
+  0% { opacity: 0; transform: scale(0.85); }
+  18% { opacity: 1; transform: scale(1.03); }
+  78% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.96); }
+}
+
+.animate-float-combat {
+  animation: float-combat 0.9s ease-out forwards;
+}
+
+.animate-turn-banner {
+  animation: turn-banner 0.95s ease-out forwards;
+}
+
+.foil-gold-sheen {
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(251, 191, 36, 0.32) 38%,
+    rgba(255, 255, 255, 0.45) 45%,
+    rgba(251, 191, 36, 0.24) 52%,
+    transparent 70%
+  );
+  background-size: 250% 100%;
+  animation: card-shimmer 3.8s linear infinite;
+}
+
+.foil-void-sheen {
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(168, 85, 247, 0.35) 38%,
+    rgba(232, 121, 249, 0.4) 45%,
+    rgba(56, 189, 248, 0.28) 54%,
+    transparent 72%
+  );
+  background-size: 250% 100%;
+  animation: card-shimmer 3.2s linear infinite;
+}
+
+.foil-blood-sheen {
+  background: linear-gradient(
+    115deg,
+    transparent 22%,
+    rgba(220, 38, 38, 0.35) 40%,
+    rgba(251, 146, 60, 0.35) 48%,
+    transparent 68%
+  );
+  background-size: 250% 100%;
+  animation: card-shimmer 3.5s linear infinite;
+}
+
+.archive-float {
+  animation: float-slow 5s ease-in-out infinite;
+}
+
+.wood-panel {
+  background: radial-gradient(circle at 50% 15%, #2a1d17 0%, #191210 65%, #110c0b 100%);
+  border: 2px solid #534033;
+  box-shadow: inset 0 1px 0 rgba(255, 224, 178, 0.12), 0 16px 40px rgba(0, 0, 0, 0.72);
+}
+
+.parchment-page {
+  background: radial-gradient(ellipse at center, #ead9b7 0%, #dec79e 58%, #c7ac7e 100%);
+  color: #2b1d12;
+  box-shadow: inset 0 0 42px rgba(72, 42, 16, 0.35), 0 12px 30px rgba(0, 0, 0, 0.55);
+}
+
+.stone-bevel-btn {
+  background: linear-gradient(180deg, #433a47 0%, #2a2430 50%, #1c1721 100%);
+  border: 1.5px solid #75657e;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 4px 12px rgba(0, 0, 0, 0.6);
+}
+
+.stone-bevel-btn:hover:not(:disabled) {
+  background: linear-gradient(180deg, #54495a 0%, #372f40 50%, #261f2d 100%);
+  border-color: #c29b59;
+}
+
+/* Custom thin dark scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(15, 12, 18, 0.6);
+}
+::-webkit-scrollbar-thumb {
+  background: #5b483a;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #8a6d52;
+}

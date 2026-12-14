@@ -1,0 +1,6 @@
+{
+  "name": "Blackstone",
+  "description": "A dark-fantasy 3D tactical collectible card game featuring WebGL battle arenas, animated card draws and summon portals, deck building, pack opening, and the Coven Archives.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
